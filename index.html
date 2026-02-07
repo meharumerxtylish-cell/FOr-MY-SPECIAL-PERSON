@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>With Respect 🤍</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;height:100vh;overflow:hidden;
+  background: radial-gradient(circle at top,#3a2a6a,#1a1633);
+  font-family:'Segoe UI',sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;
+}
+
+/* Soft glow */
+.glow{
+  position:absolute;inset:-20%;
+  background:
+    radial-gradient(circle at 30% 20%,rgba(255,182,218,.18),transparent 35%),
+    radial-gradient(circle at 70% 80%,rgba(200,180,255,.18),transparent 40%);
+  animation:slowGlow 10s infinite alternate;
+}
+@keyframes slowGlow{from{opacity:.6}to{opacity:1}}
+
+/* Stars */
+.star{
+  position:absolute;top:-10px;color:#fff;opacity:.8;
+  animation:fall 9s linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(900px);opacity:0}
+}
+
+/* Shooting star (only final step) */
+.shooting{
+  position:absolute;
+  top:20%;
+  left:-20%;
+  font-size:18px;
+  opacity:0;
+}
+.shooting.active{
+  animation:shoot 2.2s ease forwards;
+}
+@keyframes shoot{
+  0%{transform:translate(0,0);opacity:0}
+  10%{opacity:1}
+  100%{transform:translate(140vw,60vh);opacity:0}
+}
+
+/* Friends shadow */
+.friends{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:40%;
+  pointer-events:none;
+}
+.friend{
+  position:absolute;
+  bottom:0;
+  width:130px;
+  height:210px;
+  background:#3a3a3a;
+  opacity:.45;
+  border-radius:70px 70px 40px 40px;
+}
+.friend.left{ left:42%; }
+.friend.right{ left:52%; }
+
+.friend::before{
+  content:"";
+  position:absolute;
+  top:-38px;
+  left:32px;
+  width:66px;
+  height:66px;
+  background:#3a3a3a;
+  border-radius:50%;
+}
+
+/* pointing arm */
+.arm{
+  position:absolute;
+  width:85px;
+  height:14px;
+  background:#3a3a3a;
+  top:70px;
+  left:88px;
+  transform:rotate(-25deg);
+  border-radius:10px;
+}
+
+/* Card */
+.card{
+  position:relative;
+  z-index:2;
+  width:92%;max-width:420px;
+  padding:28px;border-radius:26px;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.08));
+  backdrop-filter:blur(14px);
+  box-shadow:0 30px 70px rgba(0,0,0,.6);
+  text-align:center;
+}
+
+/* Steps */
+.step{display:none;animation:fadeUp .6s cubic-bezier(.2,.8,.2,1)}
+.step.active{display:block}
+
+h1{margin:0 0 10px;color:#ffd6f0;font-size:24px}
+p{font-size:15px;line-height:1.75;color:#f4f2ff}
+.soft{color:#ffb6da;font-weight:600}
+
+/* Teddy */
+.teddy-wrap{position:relative;margin:14px 0}
+.teddy{font-size:84px;animation:hug 2.8s infinite}
+.eyes{
+  position:absolute;left:50%;top:22px;
+  transform:translateX(-50%);
+  font-size:18px;letter-spacing:6px;
+  animation:blink 4.2s infinite;
+}
+.hug-heart{
+  position:absolute;left:50%;top:64px;
+  transform:translateX(-50%);
+  font-size:16px;color:#ff9ecf;
+  animation:heartPop 2.4s infinite;
+}
+
+/* Buttons */
+.buttons{margin-top:18px;display:flex;gap:10px}
+button{
+  flex:1;padding:10px 18px;border:none;border-radius:22px;
+  font-size:14px;cursor:pointer;
+  box-shadow:0 10px 22px rgba(0,0,0,.35);
+}
+.back{background:rgba(255,255,255,.22);color:#fff}
+.next{background:linear-gradient(135deg,#ff9ecf,#ffd1e8);color:#3a0b25}
+button:disabled{opacity:.4}
+
+/* Progress */
+.progress{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
+.dot.active{background:#ffb6da}
+.counter{margin-top:8px;font-size:12px;color:#e9e6ff}
+
+/* Animations */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(10px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes hug{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes blink{0%,45%,100%{opacity:1}47%,49%{opacity:0}}
+@keyframes heartPop{
+  0%,100%{opacity:.2;transform:translateX(-50%) scale(.8)}
+  50%{opacity:1;transform:translateX(-50%) scale(1.2)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<!-- Falling stars -->
+<span class="star" style="left:10%;animation-delay:0s">✨</span>
+<span class="star" style="left:30%;animation-delay:2s">⭐</span>
+<span class="star" style="left:50%;animation-delay:4s">✨</span>
+<span class="star" style="left:70%;animation-delay:1s">⭐</span>
+<span class="star" style="left:90%;animation-delay:3s">✨</span>
+
+<!-- Shooting star -->
+<div class="shooting" id="shoot">🌠</div>
+
+<!-- Friends shadow -->
+<div class="friends">
+  <div class="friend left"></div>
+  <div class="friend right">
+    <div class="arm"></div>
+  </div>
+</div>
+
+<div class="card">
+
+  <!-- STEP 1 -->
+  <div class="step active">
+    <h1>Hey Hamna 🌙</h1>
+    <div class="teddy-wrap">
+      <div class="teddy">🧸</div>
+      <div class="eyes">• •</div>
+      <div class="hug-heart">💗</div>
+    </div>
+    <p>Main bas ek choti si baat kehna chahta hoon…</p>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step"><p><span class="soft">Tumhari respect</span> meri har feeling se zyada important hai 🤍</p></div>
+
+  <!-- STEP 3 -->
+  <div class="step"><p>Agar tum relationship ke liye comfortable nahi ho, to bilkul theek hai 🌸</p></div>
+
+  <!-- STEP 4 -->
+  <div class="step"><p>Mujhe kabhi bhi tum par pressure dena manzoor nahi tha.</p></div>
+
+  <!-- STEP 5 -->
+  <div class="step"><p>Hum agar sirf <span class="soft">ache dost</span> ban kar bhi rahein,</p></div>
+
+  <!-- STEP 6 -->
+  <div class="step"><p>to wo bhi mere liye bohat qeemti aur special hai 🤍</p></div>
+
+  <!-- STEP 7 -->
+  <div class="step"><p>Please guilt feel mat karo 🌷 Tumne kuch ghalat nahi kiya.</p></div>
+
+  <!-- STEP 8 -->
+  <div class="step">
+    <p>Sirf dosti, samajh aur izzat ✨</p>
+    <p style="font-size:13px;color:#eae7ff">(Jab bhi theek lage)</p>
+  </div>
+
+  <!-- Buttons -->
+  <div class="buttons">
+    <button class="back" onclick="prevStep()" id="backBtn">Back</button>
+    <button class="next" onclick="nextStep()" id="nextBtn">Next</button>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress" id="progress"></div>
+  <div class="counter" id="counter">1 / 8</div>
+
+</div>
+
+<script>
+let current=0;
+const steps=document.querySelectorAll('.step');
+const progress=document.getElementById('progress');
+const backBtn=document.getElementById('backBtn');
+const nextBtn=document.getElementById('nextBtn');
+const counter=document.getElementById('counter');
+const shoot=document.getElementById('shoot');
+
+steps.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  progress.appendChild(d);
+});
+
+function updateUI(){
+  steps.forEach(s=>s.classList.remove('active'));
+  steps[current].classList.add('active');
+
+  document.querySelectorAll('.dot').forEach(d=>d.classList.remove('active'));
+  document.querySelectorAll('.dot')[current].classList.add('active');
+
+  backBtn.disabled=current===0;
+  nextBtn.style.display=current===steps.length-1?'none':'block';
+  counter.textContent=(current+1)+' / '+steps.length;
+
+  // shooting star only on last step
+  shoot.classList.remove('active');
+  if(current===steps.length-1){
+    setTimeout(()=>shoot.classList.add('active'),400);
+  }
+}
+function nextStep(){ if(current<steps.length-1){current++;updateUI();} }
+function prevStep(){ if(current>0){current--;updateUI();} }
+</script>
+
+</body>
+</html>
